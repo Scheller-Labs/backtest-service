@@ -1,0 +1,39 @@
+[tool.poetry]
+name = "backtest-service"
+version = "0.1.0"
+description = "Backtesting engine for the agent-trading-firm"
+authors = ["agent-trading-firm"]
+packages = [{ include = "backtest" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+typer = ">=0.14"
+pydantic = "^2.0"
+pydantic-settings = "^2.0"
+rich = "^13.0"
+pandas = "^2.0"
+numpy = "^1.26"
+sqlalchemy = "^2.0"
+minio = "^7.2"
+pyarrow = ">=15.0"
+pyyaml = ">=6.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0"
+pytest-cov = ">=4.0"
+
+[tool.poetry.scripts]
+backtest = "backtest.cli:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--tb=short -q"
+markers = ["integration: marks tests as integration tests (deselect with '-m not integration')"]
+
+[tool.coverage.run]
+source = ["backtest"]
+omit = ["tests/*"]
