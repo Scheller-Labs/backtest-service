@@ -1,4 +1,6 @@
-# backtest-service
+## The logic in this service has not yet been fully validated. This is working, but results should be reviewed and validated separately. I will continue to build test scenarios and observability to build trust in the output, but the primary focus at this time is the agentic workflow this service supports. This is not directing real investments at this time.
+
+# Agent Backtesting Service
 
 A production-grade backtesting engine for the [agent-trading-firm](https://github.com/Scheller-Labs) ecosystem. Runs event-driven strategy simulations against historical OHLCV data fetched from the `market-data-service`, computes a comprehensive set of performance metrics, and optionally validates strategies using walk-forward analysis or Black-Scholes options simulation.
 
